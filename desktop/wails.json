@@ -1,0 +1,27 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "StagePresenter",
+  "outputfilename": "stagepresenter",
+  "frontend:install": "npm install",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "auto",
+  "author": {
+    "name": "StagePresenter Team",
+    "email": "team@stagepresenter.com"
+  },
+  "info": {
+    "companyName": "StagePresenter",
+    "productName": "StagePresenter",
+    "productVersion": "1.0.0",
+    "copyright": "Copyright 2024",
+    "comments": "Real-time stage timer and run-of-show management"
+  },
+  "nsisType": "multiple",
+  "obfuscated": false,
+  "runNonNativeBuildHooks": false,
+  "debounceMS": 100,
+  "devServer": "http://localhost:3000",
+  "appargs": "",
+  "runNonNativeBuildHooksOnError": false
+}
