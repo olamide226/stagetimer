@@ -36,41 +36,91 @@ backend/
 
 ## Setup
 
-### 1. Create Virtual Environment
+### Prerequisites
 
+- Python 3.11 or higher
+- **uv** package manager (recommended) or pip
+
+### Install UV (Recommended)
+
+**macOS/Linux:**
 ```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-### 2. Install Dependencies
-
-```bash
-pip install -r requirements.txt
+**Windows:**
+```powershell
+powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-### 3. Configure Environment
+**Using pip:**
+```bash
+pip install uv
+```
+
+### Quick Start with UV
+
+### 1. Install Dependencies
+
+```bash
+# UV automatically creates virtual environment and installs all dependencies
+uv sync
+```
+
+### 2. Configure Environment
 
 ```bash
 cp .env.example .env
 # Edit .env with your configuration
 ```
 
-### 4. Run Database Migrations
+### 3. Run Database Migrations
 
 ```bash
+uv run alembic upgrade head
+```
+
+### 4. Start Development Server
+
+```bash
+# Using uv run (recommended)
+uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 3000
+
+# Or activate venv first
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+uvicorn app.main:app --reload --host 0.0.0.0 --port 3000
+```
+
+API will be available at: http://localhost:3000
+
+API Documentation: http://localhost:3000/docs
+
+### Alternative Setup with pip (Legacy)
+
+<details>
+<summary>Click to expand pip-based setup</summary>
+
+```bash
+# 1. Create virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Configure environment
+cp .env.example .env
+
+# 4. Run migrations
 alembic upgrade head
+
+# 5. Start server
+uvicorn app.main:app --reload --host 0.0.0.0 --port 3000
 ```
 
-### 5. Start Development Server
+</details>
 
-```bash
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
-
-API will be available at: http://localhost:8000
-
-API Documentation: http://localhost:8000/docs
+> **Note:** We recommend using **uv** for faster dependency resolution and better developer experience. See [UV_MIGRATION.md](./UV_MIGRATION.md) for detailed migration guide.
 
 ## API Endpoints
 
@@ -102,15 +152,62 @@ API Documentation: http://localhost:8000/docs
 ### WebSocket
 - `WS /ws/{room_id}` - Connect to room WebSocket
 
-## Testing
+## Development Commands
+
+### Package Management
 
 ```bash
-pytest
+# Add a new dependency
+uv add package-name
+
+# Add a dev dependency
+uv add --dev package-name
+
+# Update all dependencies
+uv sync --upgrade
+
+# Remove a dependency
+uv remove package-name
+```
+
+### Testing
+
+```bash
+# Run all tests
+uv run pytest
+
+# Run with coverage
+uv run pytest --cov=app --cov-report=html
+
+# Run specific test file
+uv run pytest tests/test_main.py
+```
+
+### Code Quality
+
+```bash
+# Format code with black
+uv run black .
+
+# Lint with ruff
+uv run ruff check .
+
+# Type check with mypy
+uv run mypy app
+
+# Run all checks
+uv run black . && uv run ruff check . && uv run mypy app
 ```
 
 ## Docker
 
 ```bash
 docker build -t stagepresenter-backend .
-docker run -p 8000:8000 stagepresenter-backend
+docker run -p 3000:3000 stagepresenter-backend
 ```
+
+## Additional Resources
+
+- **[UV Migration Guide](./UV_MIGRATION.md)** - Complete guide for using uv package manager
+- **[API Documentation](http://localhost:3000/docs)** - Interactive API docs (when server is running)
+- **[Project Tasks](../docs/spec/SPEC_TASKS.md)** - Implementation task breakdown

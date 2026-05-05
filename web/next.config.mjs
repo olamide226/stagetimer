@@ -13,6 +13,9 @@ const nextConfig = {
   eslint: {
     dirs: ['src'],
   },
+  // Enable static export for offline mode support
+  // Uncomment when ready to deploy as static files
+  // output: 'export',
 };
 
 export default nextConfig;

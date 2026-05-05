@@ -29,6 +29,11 @@ env/
 ENV/
 env.bak/
 venv.bak/
+.venv/
+
+# UV Package Manager
+uv.lock
+.python-version
 
 # Node
 node_modules/
