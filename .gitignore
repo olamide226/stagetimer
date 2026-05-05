@@ -92,3 +92,4 @@ logs/
 *.log
 
 .slingshot
+.agents

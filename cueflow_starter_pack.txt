@@ -1,0 +1,460 @@
+# StagePresenter -- Full Starter Pack
+
+A real‑time stage timer and run‑of‑show management platform for events,
+churches, conferences, and livestream studios.
+
+------------------------------------------------------------------------
+
+# 1. Product Overview
+
+StagePresenter is a real‑time stage timer system that helps producers manage
+event schedules, countdown timers, lyrics/scripts, and stage cues across
+multiple synchronized devices.
+
+The system supports:
+
+-   Cloud SaaS mode
+-   Offline LAN event mode
+-   Multi-device synchronization
+-   Run‑of‑show scheduling
+-   Presenter display
+-   Lyrics / script display
+
+Primary users:
+
+-   Churches
+-   Conferences
+-   Livestream studios
+-   Event organizers
+-   Schools
+-   Podcast studios
+
+------------------------------------------------------------------------
+
+# 2. Core Product Concepts
+
+## Room
+
+A Room represents a single event or program.
+
+Examples:
+
+Sunday Service\
+Tech Conference Day 1\
+Livestream Show
+
+A room contains:
+
+-   segments (run‑of‑show)
+-   timer state
+-   messages
+-   connected devices
+
+------------------------------------------------------------------------
+
+## Segment (Run‑of‑Show Item)
+
+Segments represent parts of an event program.
+
+Examples:
+
+Opening Prayer\
+Worship\
+Speaker\
+Q&A
+
+Segment fields:
+
+-   title
+-   duration
+-   lyrics/script
+-   notes
+-   order position
+
+------------------------------------------------------------------------
+
+## Timer
+
+Timer controls the time for the current segment.
+
+Supported types:
+
+-   countdown
+-   count-up
+-   clock
+
+Timer states:
+
+-   stopped
+-   running
+-   paused
+-   finished
+
+------------------------------------------------------------------------
+
+## Displays
+
+Different device display modes.
+
+Viewer\
+Control Panel\
+Lyrics Screen\
+Agenda View\
+OBS Overlay
+
+------------------------------------------------------------------------
+
+# 3. System Architecture
+
+``` mermaid
+flowchart TB
+
+Producer[Producer Control Panel]
+Viewer[Stage Screen]
+Tablet[iPad Controller]
+Overlay[OBS Overlay]
+
+Producer -->|WebSocket| Backend
+Viewer -->|WebSocket| Backend
+Tablet -->|WebSocket| Backend
+Overlay -->|HTTP| Backend
+
+Backend[FastAPI Backend]
+
+Backend --> TimerEngine
+Backend --> RoomService
+Backend --> SegmentService
+
+RoomService --> DB[(Database)]
+SegmentService --> DB
+
+Backend --> WebSocketHub
+WebSocketHub --> Producer
+WebSocketHub --> Viewer
+WebSocketHub --> Tablet
+```
+
+------------------------------------------------------------------------
+
+# 4. Offline Architecture
+
+``` mermaid
+flowchart TB
+
+ProducerLaptop[Producer Laptop]
+StageScreen[Stage TV]
+TabletController[iPad]
+
+ProducerLaptop --> LocalServer
+StageScreen --> LocalServer
+TabletController --> LocalServer
+
+LocalServer --> SQLiteDB[(SQLite)]
+LocalServer --> TimerEngine
+LocalServer --> WebSocketHub
+```
+
+Offline events run entirely inside a desktop app.
+
+No internet required.
+
+Devices connect over LAN.
+
+------------------------------------------------------------------------
+
+# 5. Technology Stack
+
+Frontend
+
+Next.js\
+TailwindCSS\
+WebSocket client
+
+Backend
+
+FastAPI\
+Python timer engine\
+WebSocket server
+
+Database
+
+SQLite (offline mode)\
+PostgreSQL (cloud mode)
+
+Desktop Runtime
+
+Wails
+
+Deployment
+
+Docker (cloud infrastructure only)
+
+------------------------------------------------------------------------
+
+# 6. Product Roadmap
+
+## Phase 1 -- MVP
+
+Rooms\
+Segments (run-of-show)\
+Countdown timer\
+Websocket sync\
+Viewer display\
+Control panel\
+Lyrics display\
+Shareable device links
+
+Estimated: 4--5 weeks
+
+------------------------------------------------------------------------
+
+## Phase 2 -- Production Release
+
+OBS overlay support\
+Message alerts\
+Agenda view\
+Mobile control UI\
+Better presenter display
+
+Estimated: 3 weeks
+
+------------------------------------------------------------------------
+
+## Phase 3 -- Growth Features
+
+Cloud sync\
+Team collaboration\
+API access\
+Stream Deck integration\
+Template libraries
+
+Estimated: 4--6 weeks
+
+------------------------------------------------------------------------
+
+# 7. Engineering Backlog
+
+EPIC: User System
+
+Create user model\
+Register endpoint\
+Login endpoint\
+Password hashing\
+JWT authentication\
+Logout endpoint
+
+------------------------------------------------------------------------
+
+EPIC: Room Management
+
+Create room model\
+Create room API\
+Update room API\
+Delete room API\
+List user rooms API
+
+------------------------------------------------------------------------
+
+EPIC: Segments
+
+Create segment model\
+Add segment API\
+Update segment API\
+Delete segment API\
+Reorder segments API\
+Fetch room segments API
+
+------------------------------------------------------------------------
+
+EPIC: Timer Engine
+
+Start timer\
+Pause timer\
+Reset timer\
+Add time\
+Subtract time\
+Auto next segment\
+Wrap-up color warnings
+
+------------------------------------------------------------------------
+
+EPIC: WebSocket System
+
+WebSocket server\
+Room channel management\
+Broadcast timer updates\
+Broadcast segment changes\
+Broadcast messages\
+Reconnect handling
+
+------------------------------------------------------------------------
+
+EPIC: Viewer Display
+
+Fullscreen timer UI\
+Lyrics rendering\
+Message alerts\
+Color transitions
+
+------------------------------------------------------------------------
+
+EPIC: Control Panel
+
+Start button\
+Pause button\
+Reset button\
+Add/subtract time buttons\
+Next segment button\
+Send message control
+
+------------------------------------------------------------------------
+
+EPIC: Lyrics System
+
+Easily import lyrics from text clipboard(producer mode)
+Add lyrics field to segments\
+Render lyrics display. Producer can press NEXT LYRIC\
+Large typography layout
+Bible Integration
+
+------------------------------------------------------------------------
+
+EPIC: Agenda View
+
+Agenda route\
+Display segment list\
+Highlight active segment
+
+------------------------------------------------------------------------
+
+EPIC: Overlay Mode
+
+Timer overlay route\
+Lyrics overlay route\
+OBS compatible layout
+
+------------------------------------------------------------------------
+
+EPIC: Offline Mode
+
+Local backend runtime\
+SQLite database\
+LAN websocket server\
+Local room creation
+
+------------------------------------------------------------------------
+
+EPIC: UI
+
+Responsive layout\
+Dark mode\
+Presenter font scaling
+
+------------------------------------------------------------------------
+
+EPIC: Testing
+
+Timer unit tests\
+WebSocket integration tests\
+Load test 50 clients
+
+------------------------------------------------------------------------
+
+EPIC: Deployment
+
+CI pipeline\
+Docker build\
+Cloud infrastructure setup
+
+------------------------------------------------------------------------
+
+# 8. Database Schema
+
+``` sql
+CREATE TABLE users (
+    id TEXT PRIMARY KEY,
+    email TEXT UNIQUE NOT NULL,
+    password_hash TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE rooms (
+    id TEXT PRIMARY KEY,
+    owner_id TEXT,
+    name TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE segments (
+    id TEXT PRIMARY KEY,
+    room_id TEXT,
+    title TEXT NOT NULL,
+    duration_seconds INTEGER,
+    lyrics TEXT,
+    notes TEXT,
+    position INTEGER
+);
+
+CREATE TABLE timers (
+    id TEXT PRIMARY KEY,
+    room_id TEXT,
+    segment_id TEXT,
+    state TEXT,
+    remaining_seconds INTEGER,
+    started_at TIMESTAMP
+);
+
+CREATE TABLE messages (
+    id TEXT PRIMARY KEY,
+    room_id TEXT,
+    message TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE device_connections (
+    id TEXT PRIMARY KEY,
+    room_id TEXT,
+    device_type TEXT,
+    connected_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+------------------------------------------------------------------------
+
+# 9. Deployment Architecture (Cloud)
+
+``` mermaid
+flowchart LR
+
+Users --> CDN
+CDN --> API
+
+API[FastAPI Service]
+
+API --> Postgres[(Postgres)]
+API --> Redis[(Redis PubSub)]
+
+Users --> WebSockets
+WebSockets --> API
+```
+
+
+------------------------------------------------------------------------
+
+# 10. MVP Success Criteria
+
+Timer latency \< 200ms\
+Supports 50 simultaneous viewers\
+Works on mobile devices\
+ MVP should be at least:
+
+1️⃣ Rooms
+2️⃣ Run-of-show
+3️⃣ Timer
+4️⃣ Lyrics display
+5️⃣ Share links
+6️⃣ Real-time sync
+
+------------------------------------------------------------------------
+
+End of Starter Pack
