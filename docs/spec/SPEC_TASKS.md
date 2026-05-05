@@ -19,7 +19,7 @@ This document breaks down the StagePresenter design into actionable implementati
 
 ### Epic 1.1: Backend Foundation
 
-- [ ] **Task 1.1.1: Initialize FastAPI Project**
+- [x] **Task 1.1.1: Initialize FastAPI Project**
   - Create project structure with `backend/` directory
   - Set up virtual environment and dependencies (FastAPI, uvicorn, SQLAlchemy, Pydantic, python-jose, bcrypt, websockets)
   - Configure `pyproject.toml` or `requirements.txt`
@@ -27,7 +27,7 @@ This document breaks down the StagePresenter design into actionable implementati
   - Add health check endpoint `/api/health`
   - _Requirements: All backend requirements_
 
-- [ ] **Task 1.1.2: Database Configuration**
+- [x] **Task 1.1.2: Database Configuration**
   - Set up SQLAlchemy with PostgreSQL and SQLite support
   - Create database connection manager with environment-based switching
   - Configure connection pooling
@@ -35,7 +35,7 @@ This document breaks down the StagePresenter design into actionable implementati
   - Create initial migration structure
   - _Requirements: Non-Functional Requirements - Performance, Offline Mode_
 
-- [ ] **Task 1.1.3: Environment Configuration**
+- [x] **Task 1.1.3: Environment Configuration**
   - Create `.env.example` with all required variables
   - Set up environment variable loading (python-dotenv)
   - Configure database URLs, JWT secrets, CORS origins
@@ -44,7 +44,7 @@ This document breaks down the StagePresenter design into actionable implementati
 
 ### Epic 1.2: Frontend Foundation
 
-- [ ] **Task 1.2.1: Initialize Next.js Project**
+- [x] **Task 1.2.1: Initialize Next.js Project**
   - Create Next.js 16 project with TypeScript and App Router
   - Configure Tailwind CSS
   - Set up project structure (`app/`, `components/`, `lib/`, `types/`)
@@ -52,14 +52,14 @@ This document breaks down the StagePresenter design into actionable implementati
   - Add ESLint and Prettier
   - _Requirements: All frontend requirements_
 
-- [ ] **Task 1.2.2: API Client Setup**
+- [x] **Task 1.2.2: API Client Setup**
   - Create API client utility with axios or fetch
   - Add request/response interceptors for JWT tokens
   - Create typed API methods for all endpoints
   - Add error handling and retry logic
   - _Requirements: Non-Functional Requirements - Reliability_
 
-- [ ] **Task 1.2.3: WebSocket Client Setup**
+- [x] **Task 1.2.3: WebSocket Client Setup**
   - Create WebSocket client utility
   - Implement auto-reconnect logic (retry every 3 seconds)
   - Add connection state management

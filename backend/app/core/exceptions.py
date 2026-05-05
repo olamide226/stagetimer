@@ -36,3 +36,24 @@ class ForbiddenError(AppException):
 
     def __init__(self, message: str = "Forbidden"):
         super().__init__(message, status_code=403)
+
+
+class UserAlreadyExistsError(AppException):
+    """Raised when attempting to register a user with an existing email."""
+
+    def __init__(self, message: str = "User already exists"):
+        super().__init__(message, status_code=409)
+
+
+class InvalidCredentialsError(AppException):
+    """Raised when login credentials are invalid."""
+
+    def __init__(self, message: str = "Invalid credentials"):
+        super().__init__(message, status_code=401)
+
+
+class TokenExpiredError(AppException):
+    """Raised when a JWT token has expired."""
+
+    def __init__(self, message: str = "Token has expired"):
+        super().__init__(message, status_code=401)
