@@ -98,3 +98,4 @@ logs/
 
 .slingshot
 .agents
+!web/src/lib/

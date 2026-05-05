@@ -47,11 +47,11 @@ next-env.d.ts
 .idea/
 *.swp
 *.swo
-*~
 
 # Testing
 coverage/
 .nyc_output/
+backend/.coverage
 
 # OS
 Thumbs.db

@@ -72,7 +72,7 @@ This document breaks down the StagePresenter design into actionable implementati
 
 ### Epic 2.1: Backend Authentication
 
-- [ ] **Task 2.1.1: User Data Model**
+- [x] **Task 2.1.1: User Data Model**
   - Create User SQLAlchemy model with id, email, password_hash, timestamps
   - Add email validation (RFC 5322 format)
   - Create database migration for users table
@@ -80,28 +80,28 @@ This document breaks down the StagePresenter design into actionable implementati
   - Add indexes (primary on id, unique on email)
   - _Requirements: User Story 1.1 - User Registration_
 
-- [ ] **Task 2.1.2: Password Hashing Service**
+- [x] **Task 2.1.2: Password Hashing Service**
   - Create password hashing utility using bcrypt (cost factor 12)
   - Add `hash_password(password: str) -> str` function
   - Add `verify_password(password: str, hash: str) -> bool` function
   - Add password validation (min 8 characters)
   - _Requirements: User Story 1.1 - User Registration, Non-Functional Requirements - Security_
 
-- [ ] **Task 2.1.3: JWT Token Service**
+- [x] **Task 2.1.3: JWT Token Service**
   - Create JWT token generation utility using python-jose
   - Implement `create_access_token(user_id: str) -> str` with 7-day expiration
   - Implement `verify_token(token: str) -> dict` with error handling
   - Add token payload structure (user_id, exp, iat)
   - _Requirements: User Story 1.3 - Session Management, Non-Functional Requirements - Security_
 
-- [ ] **Task 2.1.4: Authentication Service**
+- [x] **Task 2.1.4: Authentication Service**
   - Create AuthService class with register_user, authenticate_user, verify_token methods
   - Implement user registration logic with duplicate email check
   - Implement login logic with credential validation
   - Add error classes (UserAlreadyExistsError, InvalidCredentialsError, TokenExpiredError)
   - _Requirements: User Stories 1.1, 1.2, 1.3_
 
-- [ ] **Task 2.1.5: Authentication Endpoints**
+- [x] **Task 2.1.5: Authentication Endpoints**
   - Create `/api/auth/register` POST endpoint
   - Create `/api/auth/login` POST endpoint
   - Create `/api/auth/logout` POST endpoint
@@ -109,7 +109,7 @@ This document breaks down the StagePresenter design into actionable implementati
   - Add error handling with appropriate HTTP status codes
   - _Requirements: User Stories 1.1, 1.2, 1.3_
 
-- [ ] **Task 2.1.6: Authentication Middleware**
+- [x] **Task 2.1.6: Authentication Middleware**
   - Create JWT authentication dependency for FastAPI
   - Implement `get_current_user()` dependency
   - Add token extraction from Authorization header
@@ -118,7 +118,7 @@ This document breaks down the StagePresenter design into actionable implementati
 
 ### Epic 2.2: Frontend Authentication
 
-- [ ] **Task 2.2.1: Authentication Context**
+- [x] **Task 2.2.1: Authentication Context**
   - Create React Context for authentication state
   - Add user state, login, logout, register methods
   - Implement token storage in localStorage
@@ -126,7 +126,7 @@ This document breaks down the StagePresenter design into actionable implementati
   - Add authentication state persistence
   - _Requirements: User Stories 1.1, 1.2, 1.3_
 
-- [ ] **Task 2.2.2: Registration Page**
+- [x] **Task 2.2.2: Registration Page**
   - Create `/register` page with email and password form
   - Add form validation (email format, password length)
   - Implement registration API call
@@ -134,7 +134,7 @@ This document breaks down the StagePresenter design into actionable implementati
   - Redirect to dashboard on success
   - _Requirements: User Story 1.1 - User Registration_
 
-- [ ] **Task 2.2.3: Login Page**
+- [x] **Task 2.2.3: Login Page**
   - Create `/login` page with email and password form
   - Add form validation
   - Implement login API call
@@ -143,7 +143,7 @@ This document breaks down the StagePresenter design into actionable implementati
   - Add "Already logged in" redirect logic
   - _Requirements: User Story 1.2 - User Login_
 
-- [ ] **Task 2.2.4: Protected Route Component**
+- [x] **Task 2.2.4: Protected Route Component**
   - Create ProtectedRoute wrapper component
   - Check authentication state
   - Redirect to login if not authenticated
@@ -156,7 +156,7 @@ This document breaks down the StagePresenter design into actionable implementati
 
 ### Epic 3.1: Backend Room Management
 
-- [ ] **Task 3.1.1: Room Data Model**
+- [x] **Task 3.1.1: Room Data Model**
   - Create Room SQLAlchemy model with id, owner_id, name, timestamps
   - Add foreign key relationship to User
   - Create database migration for rooms table
@@ -164,7 +164,7 @@ This document breaks down the StagePresenter design into actionable implementati
   - Add name validation (1-200 characters)
   - _Requirements: User Story 2.1 - Create Room_
 
-- [ ] **Task 3.1.2: Room Service**
+- [x] **Task 3.1.2: Room Service**
   - Create RoomService class with CRUD methods
   - Implement `create_room(owner_id, name) -> Room`
   - Implement `get_room(room_id) -> Room`
@@ -175,7 +175,7 @@ This document breaks down the StagePresenter design into actionable implementati
   - Add error classes (RoomNotFoundError, UnauthorizedError, ValidationError)
   - _Requirements: User Stories 2.1, 2.2, 2.3, 2.4_
 
-- [ ] **Task 3.1.3: Room Endpoints**
+- [x] **Task 3.1.3: Room Endpoints**
   - Create `GET /api/rooms` endpoint (list user's rooms)
   - Create `POST /api/rooms` endpoint (create room)
   - Create `GET /api/rooms/{id}` endpoint (get room details)
@@ -188,7 +188,7 @@ This document breaks down the StagePresenter design into actionable implementati
 
 ### Epic 3.2: Frontend Room Management
 
-- [ ] **Task 3.2.1: Rooms Dashboard Page**
+- [x] **Task 3.2.1: Rooms Dashboard Page**
   - Create `/dashboard` page with room list
   - Fetch user's rooms on mount
   - Display room cards with name, creation date, last modified
@@ -197,7 +197,7 @@ This document breaks down the StagePresenter design into actionable implementati
   - Add loading and error states
   - _Requirements: User Story 2.2 - List Rooms_
 
-- [ ] **Task 3.2.2: Create Room Modal**
+- [x] **Task 3.2.2: Create Room Modal**
   - Create CreateRoomModal component
   - Add room name input with validation
   - Implement create room API call
@@ -205,7 +205,7 @@ This document breaks down the StagePresenter design into actionable implementati
   - Redirect to room control panel on success
   - _Requirements: User Story 2.1 - Create Room_
 
-- [ ] **Task 3.2.3: Edit Room Modal**
+- [x] **Task 3.2.3: Edit Room Modal**
   - Create EditRoomModal component
   - Pre-fill current room name
   - Add name input with validation
@@ -214,7 +214,7 @@ This document breaks down the StagePresenter design into actionable implementati
   - Update room list on success
   - _Requirements: User Story 2.3 - Edit Room_
 
-- [ ] **Task 3.2.4: Delete Room Confirmation**
+- [x] **Task 3.2.4: Delete Room Confirmation**
   - Create DeleteRoomDialog component
   - Add confirmation message with room name
   - Implement delete room API call
@@ -222,7 +222,7 @@ This document breaks down the StagePresenter design into actionable implementati
   - Redirect to dashboard on success
   - _Requirements: User Story 2.4 - Delete Room_
 
-- [ ] **Task 3.2.5: Room Links Component**
+- [x] **Task 3.2.5: Room Links Component**
   - Create RoomLinks component for shareable links
   - Generate links for viewer, control, lyrics, agenda, overlay modes
   - Add copy-to-clipboard functionality

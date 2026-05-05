@@ -1,8 +1,10 @@
 """FastAPI application entry point."""
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+from app.api import auth, rooms
 from app.config import settings
-from app.api import auth
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -21,6 +23,7 @@ app.add_middleware(
 
 # Include routers
 app.include_router(auth.router)
+app.include_router(rooms.router)
 
 
 @app.get("/")

@@ -57,3 +57,10 @@ class TokenExpiredError(AppException):
 
     def __init__(self, message: str = "Token has expired"):
         super().__init__(message, status_code=401)
+
+
+class RoomNotFoundError(NotFoundError):
+    """Raised when a room is not found."""
+
+    def __init__(self, message: str = "Room not found"):
+        super().__init__(message)

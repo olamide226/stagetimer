@@ -1,5 +1,5 @@
 """Tests for application configuration."""
-import pytest
+
 from app.config import Settings
 
 
@@ -8,7 +8,7 @@ def test_settings_defaults():
     settings = Settings()
     assert settings.APP_NAME == "StagePresenter"
     assert settings.APP_VERSION == "1.0.0"
-    assert settings.DEBUG == True
+    assert settings.DEBUG is True
     assert settings.ALGORITHM == "HS256"
     assert settings.ACCESS_TOKEN_EXPIRE_MINUTES == 10080  # 7 days
 
