@@ -236,7 +236,7 @@ This document breaks down the StagePresenter design into actionable implementati
 
 ### Epic 4.1: Backend Segment Management
 
-- [ ] **Task 4.1.1: Segment Data Model**
+- [x] **Task 4.1.1: Segment Data Model**
   - Create Segment SQLAlchemy model with id, room_id, title, duration_seconds, lyrics, notes, position, timestamps
   - Add foreign key relationship to Room
   - Create database migration for segments table
@@ -244,7 +244,7 @@ This document breaks down the StagePresenter design into actionable implementati
   - Add validation (title 1-200 chars, duration >= 0 or null, lyrics <= 5000 chars, notes <= 1000 chars)
   - _Requirements: User Story 3.1 - Create Segment_
 
-- [ ] **Task 4.1.2: Segment Service**
+- [x] **Task 4.1.2: Segment Service**
   - Create SegmentService class with CRUD methods
   - Implement `create_segment(room_id, title, duration, lyrics, notes) -> Segment`
   - Implement `get_segment(segment_id) -> Segment`
@@ -257,7 +257,7 @@ This document breaks down the StagePresenter design into actionable implementati
   - Add error classes (SegmentNotFoundError, ValidationError, ReorderError)
   - _Requirements: User Stories 3.1, 3.2, 3.3, 3.4, 3.5_
 
-- [ ] **Task 4.1.3: Segment Endpoints**
+- [x] **Task 4.1.3: Segment Endpoints**
   - Create `GET /api/rooms/{id}/segments` endpoint (list segments)
   - Create `POST /api/rooms/{id}/segments` endpoint (create segment)
   - Create `PUT /api/segments/{id}` endpoint (update segment)
